@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sanatan Mandir Tiffin Service</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+}
+h1, h2, h3 {
+  text-align: center;
+}
+form {
+  max-width: 850px;
+  background: white;
+  padding: 20px;
+  margin: auto;
+  border-radius: 8px;
+}
+.section {
+  margin-bottom: 25px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 15px;
+}
+label {
+  display: block;
+  margin-top: 8px;
+}
+input[type="number"], input[type="text"], input[type="email"], input[type="tel"] {
+  width: 100%;
+  padding: 6px;
+}
+.total-box {
+  font-size: 20px;
+  text-align: center;
+  margin: 20px 0;
+  font-weight: bold;
+}
+button {
+  background: #ff9933;
+  color: white;
+  padding: 14px;
+  font-size: 18px;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+}
+button:hover {
+  background: #e68a00;
+}
+</style>
+
+<script>
+function calculateTotal() {
+  let total = 0;
+
+  // Full Tiffins
+  document.querySelectorAll(".full").forEach(cb => {
+    if (cb.checked) total += 10;
+  });
+
+  // Per-lb items
+  document.querySelectorAll(".lb").forEach(i => {
+    total += (Number(i.value) || 0) * 7;
+  });
+
+  // Per-piece items
+  document.querySelectorAll(".piece").forEach(i => {
+    total += (Number(i.value) || 0) * 1;
+  });
+
+  // Puri special pricing
+  let puri = document.getElementById("puri").value || 0;
+  total += puri * 0.5;
+
+  document.getElementById("total").innerText = "$" + total.toFixed(2);
+}
+</script>
+</head>
+
+<body>
+
+<h1>🛕 Sanatan Mandir Tiffin Service</h1>
+<h2>Weekly Online Order Form</h2>
+
+<form action="https://formspree.io/f/xkoowdoz" method="POST">
+
+<div class="section">
+<h3>Customer Information</h3>
+
+<label>Name *</label>
+<input type="text" name="Customer Name" required>
+
+<label>Phone *</label>
+<input type="tel" name="Phone Number" required>
+
+<label>Email</label>
+<input type="email" name="Email">
+
+<label>Pickup / Delivery Notes</label>
+<input type="text" name="Notes">
+</div>
+
+<div class="section">
+<h3>Monday</h3>
+<label><input type="checkbox" class="full" name="Monday Full Tiffin" onclick="calculateTotal()"> Full Tiffin – $10</label>
+<label>Pav Bhaji (lbs)</label>
+<input type="number" class="lb" name="Pav Bhaji lbs" min="0" oninput="calculateTotal()">
+<label>Tava Pulav (lbs)</label>
+<input type="number" class="lb" name="Tava Pulav lbs" min="0" oninput="calculateTotal()">
+</div>
+
+<div class="section">
+<h3>Tuesday</h3>
+<label><input type="checkbox" class="full" name="Tuesday Full Tiffin" onclick="calculateTotal()"> Full Tiffin – $10</label>
+<label>Chole (lbs)</label>
+<input type="number" class="lb" name="Chole lbs" min="0" oninput="calculateTotal()">
+<label>Puri (pieces)</label>
+<input type="number" id="puri" name="Puri pieces" min="0" oninput="calculateTotal()">
+</div>
+
+<div class="section">
+<h3>Wednesday</h3>
+<label><input type="checkbox" class="full" name="Wednesday Full Tiffin" onclick="calculateTotal()"> Full Tiffin – $10</label>
+<label>Tadka Dal (lbs)</label>
+<input type="number" class="lb" name="Tadka Dal lbs" min="0" oninput="calculateTotal()">
+<label>Potato Shaak (lbs)</label>
+<input type="number" class="lb" name="Potato Shaak lbs" min="0" oninput="calculateTotal()">
+<label>Paratha (pieces)</label>
+<input type="number" class="piece" name="Paratha pieces" min="0" oninput="calculateTotal()">
+</div>
+
+<div class="section">
+<h3>Thursday</h3>
+<label><input type="checkbox" class="full" name="Thursday Full Tiffin" onclick="calculateTotal()"> Full Tiffin – $10</label>
+<label>Dal Dhokli (lbs)</label>
+<input type="number" class="lb" name="Dal Dhokli lbs" min="0" oninput="calculateTotal()">
+<label>Masala Bhakhri (pieces)</label>
+<input type="number" class="piece" name="Bhakhri pieces" min="0" oninput="calculateTotal()">
+</div>
+
+<div class="section">
+<h3>Friday</h3>
+<label><input type="checkbox" class="full" name="Friday Full Tiffin" onclick="calculateTotal()"> Full Tiffin – $10</label>
+<label>Sambhar (lbs)</label>
+<input type="number" class="lb" name="Sambhar lbs" min="0" oninput="calculateTotal()">
+<label>Idli (pieces)</label>
+<input type="number" class="piece" name="Idli pieces" min="0" oninput="calculateTotal()">
+</div>
+
+<div class="total-box">
+Total Amount: <span id="total">$0.00</span>
+</div>
+
+<button type="submit">Submit Order</button>
+
+</form>
+
+</body>
+</html>
